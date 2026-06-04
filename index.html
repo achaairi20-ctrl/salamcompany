@@ -467,10 +467,39 @@
                 transform: translate(-50%, -50%) scale(1.05);
             }
         }
+
+        /* Custom Smooth Bounce for Transition Arrows */
+        @keyframes customBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(12px);
+            }
+        }
+        .smooth-bounce {
+            animation: customBounce 3.5s ease-in-out infinite;
+        }
+        .transition-arrow {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .transition-arrow:hover {
+            transform: scale(1.1) translateY(4px);
+        }
     </style>
 </head>
 
 <body>
+    <!-- Global SVG Definitions for Transition Arrows -->
+    <svg width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+        <defs>
+            <linearGradient id="arrow-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#60A5FA" />
+                <stop offset="100%" stop-color="#3B82F6" />
+            </linearGradient>
+        </defs>
+    </svg>
+
     <!-- Navigation -->
     <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
@@ -492,7 +521,6 @@
                 <a href="#modules" class="text-sm text-[#4A5568] hover:text-[#111111] transition-colors">Modules</a>
                 <a href="#sovereignty"
                     class="text-sm text-[#4A5568] hover:text-[#111111] transition-colors">Souveraineté</a>
-                <button class="btn-primary text-sm py-3 px-6" onclick="window.open('https://drive.google.com/file/d/1EF3Sq-u7SMHvuKXThl9udpnjiMQHRpXo/preview', '_blank')">Voir le devis</button>
             </div>
 
             <button class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Menu">
@@ -519,7 +547,8 @@
 
         <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
             <div class="reveal">
-                <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-6">Gestion simplifiée pour PME</p>
+                <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-6">Gestion simplifiée pour PME
+                </p>
             </div>
 
             <h1
@@ -529,18 +558,22 @@
             </h1>
 
             <p class="text-lg md:text-xl text-[#4A5568] max-w-3xl mx-auto mb-12 leading-relaxed reveal reveal-delay-2">
-                Tu passes tes journées à éteindre des incendies, à chercher des papiers et à répondre à des questions. La vérité, c'est que ta boîte dépend entièrement de ta mémoire et de ta présence physique. Il est temps que ça change.
+                Tu passes tes journées à éteindre des incendies, à chercher des papiers et à répondre à des questions.
+                La vérité, c'est que ta boîte dépend entièrement de ta mémoire et de ta présence physique. Il est temps
+                que ça change.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal reveal-delay-3">
-                <button class="btn-primary w-full sm:w-auto" onclick="window.open('https://drive.google.com/file/d/1EF3Sq-u7SMHvuKXThl9udpnjiMQHRpXo/preview', '_blank')">
-                    Voir le devis
-                    <svg class="inline-block ml-2 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
+                <button class="btn-primary w-full sm:w-auto group flex items-center justify-center gap-2"
+                    onclick="scrollToSolution()">
+                    <span> voir le devis</span>
+                    <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-1" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 5v14M5 12l7 7 7-7" />
                     </svg>
                 </button>
-                <button class="btn-secondary w-full sm:w-auto" onclick="scrollToSolution()">
+                <button class="btn-secondary w-full sm:w-auto" onclick="scrollToModules()">
                     Découvrir comment ça fonctionne
                 </button>
             </div>
@@ -606,22 +639,38 @@
         </div>
     </section>
 
+    <!-- Transition Arrow 1 (Right) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 right-2 lg:-right-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToSolution()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
     <!-- Chaos Invisible Section / SECTION 1: LE CHAOS QUOTIDIEN -->
     <section id="solution" class="py-32 px-6 relative">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-20">
-                <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-4 reveal">Le problème au quotidien</p>
+                <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-4 reveal">Le problème au
+                    quotidien</p>
                 <h2
                     class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#111111] mb-6 reveal reveal-delay-1">
                     Le chaos quotidien : Tout le monde court, mais où est l'information ?
                 </h2>
                 <p class="text-lg text-[#4A5568] max-w-3xl mx-auto reveal reveal-delay-2">
-                    Tu as des ouvriers courageux et des employés dévoués. Mais chacun travaille dans son coin. Les infos importantes dorment dans un message WhatsApp, sur un bout de papier ou, pire, uniquement dans la tête d'un chef d'équipe. C'est inefficace et ça coûte cher.
+                    Tu as des ouvriers courageux et des employés dévoués. Mais chacun travaille dans son coin. Les infos
+                    importantes dorment dans un message WhatsApp, sur un bout de papier ou, pire, uniquement dans la
+                    tête d'un chef d'équipe. C'est inefficace et ça coûte cher.
                 </p>
             </div>
 
             <!-- Large Image for Section 1 -->
-            <div class="mb-16 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-xl border border-[#E2E8F0] reveal reveal-delay-3 w-full">
+            <div
+                class="mb-16 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-xl border border-[#E2E8F0] reveal reveal-delay-3 w-full">
                 <img src="desordre.jpeg" alt="Le chaos au bureau" class="w-full h-auto max-h-[500px] object-cover">
             </div>
 
@@ -634,8 +683,11 @@
                             <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
                         </svg>
                     </div>
-                    <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">WhatsApp remplace ton secrétariat</h3>
-                    <p class="text-[#4A5568] text-sm leading-relaxed">Une commande est modifiée sur un chantier, le client t'envoie un message sur WhatsApp. Tu oublies de le noter, l'information ne parvient jamais à ton équipe dans l'entrepôt.</p>
+                    <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">WhatsApp remplace ton secrétariat
+                    </h3>
+                    <p class="text-[#4A5568] text-sm leading-relaxed">Une commande est modifiée sur un chantier, le
+                        client t'envoie un message sur WhatsApp. Tu oublies de le noter, l'information ne parvient
+                        jamais à ton équipe dans l'entrepôt.</p>
                 </div>
 
                 <div class="card reveal reveal-delay-2">
@@ -647,8 +699,11 @@
                             <path d="M11 8v6M8 11h6" />
                         </svg>
                     </div>
-                    <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">La chasse au trésor permanente</h3>
-                    <p class="text-[#4A5568] text-sm leading-relaxed">Un client t'appelle pour une facture d'il y a trois mois. Tu passes vingt minutes à fouiller ton bureau, tes dossiers Excel et tes e-mails pendant qu'il s'impatiente au bout du fil.</p>
+                    <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">La chasse au trésor permanente
+                    </h3>
+                    <p class="text-[#4A5568] text-sm leading-relaxed">Un client t'appelle pour une facture d'il y a
+                        trois mois. Tu passes vingt minutes à fouiller ton bureau, tes dossiers Excel et tes e-mails
+                        pendant qu'il s'impatiente au bout du fil.</p>
                 </div>
 
                 <div class="card reveal reveal-delay-3">
@@ -662,7 +717,9 @@
                         </svg>
                     </div>
                     <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">Les devis qui dorment</h3>
-                    <p class="text-[#4A5568] text-sm leading-relaxed">Tu as visité un chantier, tu as pris des notes, mais tu n'as pas eu le temps d'envoyer le devis. Après une semaine, le client a signé chez un concurrent plus réactif.</p>
+                    <p class="text-[#4A5568] text-sm leading-relaxed">Tu as visité un chantier, tu as pris des notes,
+                        mais tu n'as pas eu le temps d'envoyer le devis. Après une semaine, le client a signé chez un
+                        concurrent plus réactif.</p>
                 </div>
 
                 <div class="card reveal reveal-delay-4">
@@ -675,7 +732,9 @@
                         </svg>
                     </div>
                     <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">Le savoir est dans la tête</h3>
-                    <p class="text-[#4A5568] text-sm leading-relaxed">Si un chef d'équipe tombe malade, personne ne sait quel matériel a été livré ni ce qu'il reste à faire. Tu es le seul à tout savoir, et c'est intenable.</p>
+                    <p class="text-[#4A5568] text-sm leading-relaxed">Si un chef d'équipe tombe malade, personne ne sait
+                        quel matériel a été livré ni ce qu'il reste à faire. Tu es le seul à tout savoir, et c'est
+                        intenable.</p>
                 </div>
 
                 <div class="card reveal reveal-delay-5">
@@ -687,7 +746,9 @@
                         </svg>
                     </div>
                     <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">Les erreurs administratives</h3>
-                    <p class="text-[#4A5568] text-sm leading-relaxed">Une erreur de saisie dans le bon de commande, et c'est toute la facturation qui prend du retard. Les retards de paiement s'accumulent et ta trésorerie en souffre.</p>
+                    <p class="text-[#4A5568] text-sm leading-relaxed">Une erreur de saisie dans le bon de commande, et
+                        c'est toute la facturation qui prend du retard. Les retards de paiement s'accumulent et ta
+                        trésorerie en souffre.</p>
                 </div>
 
                 <div class="card reveal reveal-delay-5">
@@ -698,15 +759,29 @@
                             <polyline points="12 6 12 12 16 14" />
                         </svg>
                     </div>
-                    <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">Des journées de 12h pour rien</h3>
-                    <p class="text-[#4A5568] text-sm leading-relaxed">Tu termines tes journées épuisé sans avoir fait avancer tes vrais projets. Tu pas passé ton temps à régler des problèmes de communication.</p>
+                    <h3 class="font-display font-semibold text-lg text-[#111111] mb-2">Des journées de 12h pour rien
+                    </h3>
+                    <p class="text-[#4A5568] text-sm leading-relaxed">Tu termines tes journées épuisé sans avoir fait
+                        avancer tes vrais projets. Tu pas passé ton temps à régler des problèmes de communication.</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Transition Arrow 2 (Left) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 left-2 lg:-left-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToSunday()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 100 20 C 45 20, 20 45, 20 110 L 20 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 5 110 L 20 125 L 35 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 100 20 C 45 20, 20 45, 20 110 L 20 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 5 110 L 20 125 L 35 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
     <!-- Organisme Vivant Section / SECTION 2: LE DIMANCHE SOIR DU DIRIGEANT -->
-    <section class="py-32 px-6 bg-white relative overflow-hidden">
+    <section id="sunday-mental-charge" class="py-32 px-6 bg-white relative overflow-hidden">
         <!-- Background decoration -->
         <div
             class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#E0F7FA]/40 to-transparent rounded-full blur-3xl">
@@ -718,18 +793,22 @@
         <div class="max-w-6xl mx-auto relative">
             <div class="grid lg:grid-cols-2 gap-16 items-center">
                 <div>
-                    <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-4 reveal">Charge mentale</p>
+                    <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-4 reveal">Charge mentale
+                    </p>
                     <h2
                         class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#111111] mb-6 reveal reveal-delay-1">
                         Ton dimanche soir ressemble encore à du boulot ?
                     </h2>
                     <p class="text-lg text-[#4A5568] mb-8 leading-relaxed reveal reveal-delay-2">
-                        Tu as passé ta semaine à courir sur les chantiers ou dans l'entrepôt. Et quand le week-end arrive enfin, tu te retrouves le dimanche soir sur tes factures à envoyer, tes relances de paiement et les questions des clients. Ton esprit n'est jamais au repos.
+                        Tu as passé ta semaine à courir sur les chantiers ou dans l'entrepôt. Et quand le week-end
+                        arrive enfin, tu te retrouves le dimanche soir sur tes factures à envoyer, tes relances de
+                        paiement et les questions des clients. Ton esprit n'est jamais au repos.
                     </p>
 
                     <blockquote class="border-l-4 border-[#3B82F6] pl-6 py-2 my-8 reveal reveal-delay-3">
                         <p class="font-display font-medium text-xl text-[#111111] italic">
-                            La fatigue mentale s'installe quand tu es le seul à porter le poids administratif de toute ta boîte.
+                            La fatigue mentale s'installe quand tu es le seul à porter le poids administratif de toute
+                            ta boîte.
                         </p>
                     </blockquote>
 
@@ -742,7 +821,8 @@
                                     <polyline points="20 6 9 17 4 12" />
                                 </svg>
                             </div>
-                            <p class="text-[#4A5568]">Ta vie privée ne devrait pas servir à rattraper les retards de la semaine</p>
+                            <p class="text-[#4A5568]">Ta vie privée ne devrait pas servir à rattraper les retards de la
+                                semaine</p>
                         </div>
                         <div class="flex items-start gap-4">
                             <div
@@ -770,7 +850,8 @@
                 <!-- Dimanche soir image -->
                 <div class="relative reveal reveal-delay-2 w-full">
                     <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] w-full">
-                        <img src="Dimanche%20soir.jpeg" alt="Dimanche soir du dirigeant" class="w-full h-auto object-cover">
+                        <img src="Dimanche%20soir.jpeg" alt="Dimanche soir du dirigeant"
+                            class="w-full h-auto object-cover">
                     </div>
                 </div>
             </div>
@@ -791,12 +872,25 @@
         </style>
     </section>
 
+    <!-- Transition Arrow 3 (Right) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 right-2 lg:-right-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToLostQuote()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
     <!-- Parasites Organisationnels Section -->
     <!-- Section 3: Le devis perdu -->
-    <section class="py-32 px-6 bg-gradient-to-b from-[#F8F9FB] to-white relative">
+    <section id="lost-quote-cost" class="py-32 px-6 bg-gradient-to-b from-[#F8F9FB] to-white relative">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-16">
-                <p class="text-sm font-medium text-[#DC2626] tracking-widest uppercase mb-4 reveal">Chiffre d'affaires perdu</p>
+                <p class="text-sm font-medium text-[#DC2626] tracking-widest uppercase mb-4 reveal">Chiffre d'affaires
+                    perdu</p>
                 <h2
                     class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#111111] mb-6 reveal reveal-delay-1">
                     Le prix réel d'un devis perdu
@@ -808,26 +902,45 @@
 
             <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
                 <div class="space-y-6 reveal reveal-delay-1">
-                    <h3 class="font-display font-bold text-2xl text-[#111111]">Chaque minute de retard te coûte de l'argent</h3>
+                    <h3 class="font-display font-bold text-2xl text-[#111111]">Chaque minute de retard te coûte de
+                        l'argent</h3>
                     <p class="text-[#4A5568] leading-relaxed text-lg">
-                        Tu passes du temps à rencontrer tes prospects, à prendre les mesures et à écouter leurs besoins. C'est du travail de valeur. Mais si ta gestion des devis prend du retard, tout cet effort est perdu.
+                        Tu passes du temps à rencontrer tes prospects, à prendre les mesures et à écouter leurs besoins.
+                        C'est du travail de valeur. Mais si ta gestion des devis prend du retard, tout cet effort est
+                        perdu.
                     </p>
                     <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-2xl">
                         <p class="text-red-900 font-semibold text-lg mb-1">La statistique qui fait mal :</p>
-                        <p class="text-red-700 text-sm">78 % des clients achètent chez le premier professionnel qui leur répond. Dans le monde des PME, la vitesse d'envoi est ton meilleur argument de vente.</p>
+                        <p class="text-red-700 text-sm">78 % des clients achètent chez le premier professionnel qui leur
+                            répond. Dans le monde des PME, la vitesse d'envoi est ton meilleur argument de vente.</p>
                     </div>
                     <p class="text-[#4A5568] leading-relaxed">
-                        Chaque devis perdu, c'est du chiffre d'affaires en moins et une trésorerie qui s'essouffle. Avec DynamoBase, tu crées et envoies tes devis en quelques secondes, directement depuis ton ordinateur ou ton téléphone, sans rien laisser au hasard.
+                        Chaque devis perdu, c'est du chiffre d'affaires en moins et une trésorerie qui s'essouffle. Avec
+                        DynamoBase, tu crées et envoies tes devis en quelques secondes, directement depuis ton
+                        ordinateur ou ton téléphone, sans rien laisser au hasard.
                     </p>
                 </div>
                 <div class="reveal reveal-delay-2 w-full">
                     <div class="rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] w-full">
-                        <img src="Devis%20perdu.jpeg" alt="Devis perdu et opportunité manquée" class="w-full h-auto object-cover">
+                        <img src="Devis%20perdu.jpeg" alt="Devis perdu et opportunité manquée"
+                            class="w-full h-auto object-cover">
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Transition Arrow 4 (Left) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 left-2 lg:-left-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToModules()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 100 20 C 45 20, 20 45, 20 110 L 20 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 5 110 L 20 125 L 35 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 100 20 C 45 20, 20 45, 20 110 L 20 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 5 110 L 20 125 L 35 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
 
     <!-- DynamoBase Solution Section -->
     <section id="modules" class="py-32 px-6 bg-[#162033] text-white relative overflow-hidden">
@@ -837,12 +950,14 @@
 
         <div class="max-w-6xl mx-auto relative">
             <div class="text-center mb-20">
-                <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-4 reveal">La boîte à outils du patron</p>
+                <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-4 reveal">La boîte à outils du
+                    patron</p>
                 <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl mb-6 reveal reveal-delay-1">
                     Tout ce dont tu as besoin, réuni au même endroit
                 </h2>
                 <p class="text-lg text-white/70 max-w-3xl mx-auto reveal reveal-delay-2">
-                    Fini de courir après les infos et d'ouvrir dix logiciels différents chaque matin. DynamoBase rassemble tous tes processus opérationnels pour simplifier la vie de ton équipe.
+                    Fini de courir après les infos et d'ouvrir dix logiciels différents chaque matin. DynamoBase
+                    rassemble tous tes processus opérationnels pour simplifier la vie de ton équipe.
                 </p>
             </div>
 
@@ -1009,82 +1124,136 @@
         </div>
     </section>
 
-    <!-- Section 4: Le chauffeur attend -->
-    <section class="py-32 px-6 bg-white">
+    <!-- Transition Arrow 5 (Right) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 right-2 lg:-right-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToDriver()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Section 5: Le chauffeur attend -->
+    <section id="driver-waiting-cost" class="py-32 px-6 bg-white">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-16">
-                <p class="text-sm font-medium text-[#EA580C] tracking-widest uppercase mb-4 reveal">Perte de temps sur le terrain</p>
+                <p class="text-sm font-medium text-[#EA580C] tracking-widest uppercase mb-4 reveal">Perte de temps sur
+                    le terrain</p>
                 <h2
                     class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#111111] mb-6 reveal reveal-delay-1">
                     Quand le chauffeur attend, c'est ton argent qui s'évapore
                 </h2>
                 <p class="text-lg text-[#4A5568] max-w-3xl mx-auto reveal reveal-delay-2">
-                    Une commande pas claire, un stock pas à jour sur ton ordinateur, et voilà ton chauffeur bloqué à l'entrepôt. Le temps passe, le client s'énerve et ta journée de travail est désorganisée. C'est l'effet domino d'une information mal partagée.
+                    Une commande pas claire, un stock pas à jour sur ton ordinateur, et voilà ton chauffeur bloqué à
+                    l'entrepôt. Le temps passe, le client s'énerve et ta journée de travail est désorganisée. C'est
+                    l'effet domino d'une information mal partagée.
                 </p>
             </div>
 
             <!-- Large Image for Section 4 -->
-            <div class="mb-16 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] reveal reveal-delay-3 w-full">
-                <img src="Delivery_driver_waiting.jpeg" alt="Chauffeur qui attend la livraison" class="w-full h-auto max-h-[500px] object-cover">
+            <div
+                class="mb-16 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] reveal reveal-delay-3 w-full">
+                <img src="Delivery_driver_waiting.jpeg" alt="Chauffeur qui attend la livraison"
+                    class="w-full h-auto max-h-[500px] object-cover">
             </div>
 
             <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto text-left reveal reveal-delay-4">
                 <div class="bg-[#F8F9FB] p-8 rounded-3xl border border-[#E2E8F0]">
                     <h4 class="font-display font-bold text-lg text-[#111111] mb-3">La panne d'information</h4>
-                    <p class="text-[#4A5568] text-sm leading-relaxed">Le chauffeur part avec la mauvaise marchandise ou attend qu'on lui envoie l'adresse de livraison par e-mail. Ce manque de clarté ralentit tes opérations, augmente la perte de stock et agace tes clients.</p>
+                    <p class="text-[#4A5568] text-sm leading-relaxed">Le chauffeur part avec la mauvaise marchandise ou
+                        attend qu'on lui envoie l'adresse de livraison par e-mail. Ce manque de clarté ralentit tes
+                        opérations, augmente la perte de stock et agace tes clients.</p>
                 </div>
                 <div class="bg-[#F8F9FB] p-8 rounded-3xl border border-[#E2E8F0]">
                     <h4 class="font-display font-bold text-lg text-[#111111] mb-3">Le coût caché du temps perdu</h4>
-                    <p class="text-[#4A5568] text-sm leading-relaxed">Chaque minute d'attente d'un chauffeur ou d'un ouvrier est payée à plein tarif. Multiplié par le nombre de livraisons ou de chantiers sur un mois, c'est une perte sèche et directe pour ta trésorerie.</p>
+                    <p class="text-[#4A5568] text-sm leading-relaxed">Chaque minute d'attente d'un chauffeur ou d'un
+                        ouvrier est payée à plein tarif. Multiplié par le nombre de livraisons ou de chantiers sur un
+                        mois, c'est une perte sèche et directe pour ta trésorerie.</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Transition Arrow 6 (Left) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 left-2 lg:-left-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToSovereignty()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 100 20 C 45 20, 20 45, 20 110 L 20 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 5 110 L 20 125 L 35 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 100 20 C 45 20, 20 45, 20 110 L 20 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 5 110 L 20 125 L 35 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
     <!-- Sovereignty Section -->
-    <!-- Section 5: Le contrôle fiscal -->
+    <!-- Section 6: Le contrôle fiscal -->
     <section id="sovereignty" class="py-32 px-6 bg-[#162033] text-white relative overflow-hidden">
         <!-- Background effects -->
         <div class="absolute top-0 right-1/4 w-96 h-96 bg-[#EF4444]/10 rounded-full blur-3xl"></div>
-        
+
         <div class="max-w-6xl mx-auto relative z-10">
             <div class="text-center mb-16">
-                <p class="text-sm font-medium text-[#EF4444] tracking-widest uppercase mb-4 reveal">Tranquillité administrative</p>
+                <p class="text-sm font-medium text-[#EF4444] tracking-widest uppercase mb-4 reveal">Tranquillité
+                    administrative</p>
                 <h2
                     class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-6 reveal reveal-delay-1">
                     Contrôle fiscal : Tout sous contrôle, sans paniquer
                 </h2>
                 <p class="text-lg text-white/70 max-w-3xl mx-auto reveal reveal-delay-2">
-                    Recevoir un contrôle fiscal est déjà bien assez stressant. Devoir fouiller dans des boîtes en carton ou des e-mails perdus à la recherche d'une facture manquante rend la situation invivable. Avec DynamoBase, chaque pièce est tracée et chaque document est retrouvable en deux secondes.
+                    Recevoir un contrôle fiscal est déjà bien assez stressant. Devoir fouiller dans des boîtes en carton
+                    ou des e-mails perdus à la recherche d'une facture manquante rend la situation invivable. Avec
+                    DynamoBase, chaque pièce est tracée et chaque document est retrouvable en deux secondes.
                 </p>
             </div>
 
             <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
                 <div class="reveal reveal-delay-1 w-full">
                     <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/10 w-full">
-                        <img src="controle%20fiscal.jpeg" alt="Contrôle fiscal en entreprise" class="w-full h-auto object-cover">
+                        <img src="controle%20fiscal.jpeg" alt="Contrôle fiscal en entreprise"
+                            class="w-full h-auto object-cover">
                     </div>
                 </div>
                 <div class="space-y-6 reveal reveal-delay-2">
                     <h3 class="font-display font-bold text-2xl text-white">Une traçabilité totale et instantanée</h3>
                     <p class="text-white/70 leading-relaxed">
-                        Le contrôleur te demande l'historique complet d'une commande d'il y a deux ans ? Pas de problème. En un clic, tu lui affiches le devis signé, le bon de livraison et la facture correspondante. Tout est carré, transparent et disponible.
+                        Le contrôleur te demande l'historique complet d'une commande d'il y a deux ans ? Pas de
+                        problème. En un clic, tu lui affiches le devis signé, le bon de livraison et la facture
+                        correspondante. Tout est carré, transparent et disponible.
                     </p>
                     <div class="bg-white/10 border-l-4 border-[#EF4444] p-6 rounded-r-2xl">
                         <p class="text-white font-semibold text-lg mb-1">Le soulagement absolu :</p>
-                        <p class="text-white/70 text-sm">Finie la peur de perdre un papier important. Tu montres une gestion rigoureuse, professionnelle et inattaquable. Le contrôle se déroule dans le calme.</p>
+                        <p class="text-white/70 text-sm">Finie la peur de perdre un papier important. Tu montres une
+                            gestion rigoureuse, professionnelle et inattaquable. Le contrôle se déroule dans le calme.
+                        </p>
                     </div>
                     <p class="text-white/70 leading-relaxed">
-                        En centralisant tes documents d'achat et de vente au même endroit, tu évites les erreurs administratives et tu protèges ta trésorerie contre les amendes pour factures perdues.
+                        En centralisant tes documents d'achat et de vente au même endroit, tu évites les erreurs
+                        administratives et tu protèges ta trésorerie contre les amendes pour factures perdues.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Transition Arrow 7 (Right) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 right-2 lg:-right-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToAfter()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
     <!-- Human Accompaniment Section -->
-    <!-- Section 6: Après DynamoBase -->
-    <section class="py-32 px-6 bg-white">
+    <!-- Section 7: Après DynamoBase -->
+    <section id="after-dynamobase" class="py-32 px-6 bg-white">
         <div class="max-w-5xl mx-auto text-center">
             <div
                 class="inline-flex items-center gap-2 bg-[#D1F4E0] text-[#047857] px-4 py-2 rounded-full text-sm font-medium mb-8 reveal">
@@ -1104,51 +1273,72 @@
             </p>
 
             <!-- Large Image for Section 6 -->
-            <div class="mb-16 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] reveal reveal-delay-3 w-full">
-                <img src="apres%20dynamobase.jpeg" alt="Dirigeant serein après DynamoBase" class="w-full h-auto max-h-[500px] object-cover">
+            <div
+                class="mb-16 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] reveal reveal-delay-3 w-full">
+                <img src="apres%20dynamobase.jpeg" alt="Dirigeant serein après DynamoBase"
+                    class="w-full h-auto max-h-[500px] object-cover">
             </div>
 
             <div class="grid md:grid-cols-3 gap-8 text-left reveal reveal-delay-4">
                 <div class="p-6 bg-[#F8F9FB] rounded-3xl border border-[#E2E8F0]">
                     <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center mb-4 text-[#16A34A]">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                         </svg>
                     </div>
                     <h4 class="font-display font-semibold text-[#111111] mb-2">Moins de charge mentale</h4>
-                    <p class="text-[#4A5568] text-sm">Tu n'as plus besoin de penser à tout ni d'avoir peur d'oublier. Tout est enregistré et accessible en un clin d'œil.</p>
+                    <p class="text-[#4A5568] text-sm">Tu n'as plus besoin de penser à tout ni d'avoir peur d'oublier.
+                        Tout est enregistré et accessible en un clin d'œil.</p>
                 </div>
 
                 <div class="p-6 bg-[#F8F9FB] rounded-3xl border border-[#E2E8F0]">
                     <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center mb-4 text-[#16A34A]">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
                             <circle cx="12" cy="12" r="10" />
                             <path d="M12 6v6l4 2" />
                         </svg>
                     </div>
                     <h4 class="font-display font-semibold text-[#111111] mb-2">Gain de temps massif</h4>
-                    <p class="text-[#4A5568] text-sm">Fini de chercher les factures d'achat ou de courir après les bons de commande. Tu gagnes des heures précieuses chaque semaine.</p>
+                    <p class="text-[#4A5568] text-sm">Fini de chercher les factures d'achat ou de courir après les bons
+                        de commande. Tu gagnes des heures précieuses chaque semaine.</p>
                 </div>
 
                 <div class="p-6 bg-[#F8F9FB] rounded-3xl border border-[#E2E8F0]">
                     <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center mb-4 text-[#16A34A]">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
                             <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
                         </svg>
                     </div>
                     <h4 class="font-display font-semibold text-[#111111] mb-2">Trésorerie protégée</h4>
-                    <p class="text-[#4A5568] text-sm">Les devis partent vite, les relances de paiement sont suivies et tu as une vue nette sur tes marges réelles.</p>
+                    <p class="text-[#4A5568] text-sm">Les devis partent vite, les relances de paiement sont suivies et
+                        tu as une vue nette sur tes marges réelles.</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Transition Arrow 8 (Left) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 left-2 lg:-left-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToPricing()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 100 20 C 45 20, 20 45, 20 110 L 20 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 5 110 L 20 125 L 35 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 100 20 C 45 20, 20 45, 20 110 L 20 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 5 110 L 20 125 L 35 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
     <!-- Pricing Section -->
-    <section class="py-32 px-6 bg-[#F8F9FB]">
+    <section id="pricing-section" class="py-32 px-6 bg-[#F8F9FB]">
         <div class="max-w-4xl mx-auto">
             <div class="pricing-highlight reveal">
                 <div class="relative z-10">
-                    <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-4">Investissement clair</p>
+                    <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-4">Investissement clair
+                    </p>
                     <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-8">
                         Arrête de perdre de l'argent dans les erreurs de gestion.
                     </h2>
@@ -1168,19 +1358,35 @@
                     </div>
 
                     <p class="text-white/70 text-sm leading-relaxed">
-                        Ce forfait unique comprend tout : l'analyse de ton fonctionnement, l'installation de ton système DynamoBase sur mesure, l'importation de tes contacts et articles, l'intégration de ta facturation électronique, et surtout, l'accompagnement de ton équipe pour que tout le monde sache s'en servir dès le premier jour.
+                        Ce forfait unique comprend tout : l'analyse de ton fonctionnement, l'installation de ton système
+                        DynamoBase sur mesure, l'importation de tes contacts et articles, l'intégration de ta
+                        facturation électronique, et surtout, l'accompagnement de ton équipe pour que tout le monde
+                        sache s'en servir dès le premier jour.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Transition Arrow 9 (Right) -->
+    <div class="relative max-w-7xl mx-auto h-0 z-40">
+        <div class="absolute -top-20 right-2 lg:-right-12 cursor-pointer group flex flex-col items-center transition-arrow smooth-bounce scale-75 md:scale-100 origin-center" onclick="scrollToDemo()">
+            <svg width="120" height="150" viewBox="0 0 120 150" fill="none" class="drop-shadow-[0_10px_15px_rgba(22,32,51,0.15)] hover:drop-shadow-[0_15px_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#162033" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 20 20 C 75 20, 100 45, 100 110 L 100 125" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 85 110 L 100 125 L 115 110" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
     <!-- Final CTA Section -->
     <section id="demo" class="py-32 px-6 bg-white relative overflow-hidden">
         <div class="glow-container absolute inset-0 pointer-events-none"></div>
 
         <div class="max-w-3xl mx-auto text-center relative z-10">
-            <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-6 reveal">Prêt à reprendre le contrôle ?</p>
+            <p class="text-sm font-medium text-[#3B82F6] tracking-widest uppercase mb-6 reveal">Prêt à reprendre le
+                contrôle ?</p>
 
             <h2
                 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#111111] mb-6 leading-tight reveal reveal-delay-1">
@@ -1192,7 +1398,8 @@
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal reveal-delay-3">
-                <button class="btn-primary text-base py-5 px-10" onclick="window.open('https://drive.google.com/file/d/1EF3Sq-u7SMHvuKXThl9udpnjiMQHRpXo/preview', '_blank')">
+                <button class="btn-primary text-base py-5 px-10"
+                    onclick="window.open('https://drive.google.com/file/d/1EF3Sq-u7SMHvuKXThl9udpnjiMQHRpXo/preview', '_blank')">
                     Voir le devis
                     <svg class="inline-block ml-2 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1491,6 +1698,34 @@
 
         function scrollToSolution() {
             document.getElementById('solution')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToModules() {
+            document.getElementById('modules')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToSunday() {
+            document.getElementById('sunday-mental-charge')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToLostQuote() {
+            document.getElementById('lost-quote-cost')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToDriver() {
+            document.getElementById('driver-waiting-cost')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToSovereignty() {
+            document.getElementById('sovereignty')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToAfter() {
+            document.getElementById('after-dynamobase')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToPricing() {
+            document.getElementById('pricing-section')?.scrollIntoView({ behavior: 'smooth' });
         }
 
         // Modal functions
